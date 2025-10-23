@@ -1,0 +1,3623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr & Mrs Moments Capture - Premium Wedding Photography</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #2a2a2a;
+            --accent: #d4af37;
+            --gold: #ffd700;
+            --light: #f5f3f0;
+            --text: #e8e6e3;
+            --dark-gold: #b8860b;
+            --cream: #f8f5f0;
+            --red-accent: #b91c1c;
+            --light-red: #dc2626;
+            --gray: #4a4a4a;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --luxury-gold: #e6c87e;
+            --deep-red: #8b0000;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            color: var(--light);
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .section-padding {
+            padding: 50px 0;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            /* padding: 30px 0; */
+            transition: all 0.5s cubic-bezier(0.215, 0.610, 0.355, 1);
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(26, 26, 26, 0.95);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+       
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 40px;
+            position: relative;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: all 0.4s ease;
+            position: relative;
+            padding: 8px 0;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background: var(--gold);
+            transition: width 0.5s cubic-bezier(0.215, 0.610, 0.355, 1);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--light);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100vh;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1001;
+            transition: right 0.5s ease;
+            padding: 80px 30px 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: transparent;
+            border: none;
+            color: var(--light);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 25px;
+        }
+
+        .mobile-nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section with Video Background */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(26,26,26,0.7) 0%, rgba(42,42,42,0.5) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .glass-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: glassGlow 3s infinite alternate;
+        }
+
+        @keyframes glassGlow {
+            0% {
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            }
+            100% {
+                box-shadow: 0 8px 32px rgba(212, 175, 55, 0.2);
+            }
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-main-large {
+            font-size: 5.5rem;
+            color: var(--gold);
+            font-weight: 500;
+            font-family: 'Cormorant Garamond', serif;
+            text-align: center;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1.2s forwards 0.5s;
+        }
+
+        .logo-sub-large {
+            font-size: 1.8rem;
+            color: var(--accent);
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1.2s forwards 0.8s;
+        }
+
+        .logo-sub-large::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 2px;
+            background: var(--red-accent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .logo-tagline {
+            font-size: 2.5rem;
+            color: var(--light);
+            font-style: italic;
+            font-weight: 400;
+            font-family: 'Cormorant Garamond', serif;
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1.2s forwards 1.1s;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            background: transparent;
+            color: var(--gold);
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            transition: all 0.5s ease;
+            border: 2px solid var(--gold);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1.2s forwards 1.4s;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 2px;
+            font-family: 'Montserrat', sans-serif;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            background: rgba(212, 175, 55, 0.1);
+            letter-spacing: 3px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button i {
+            margin-left: 15px;
+            transition: transform 0.5s ease;
+        }
+
+        .cta-button:hover i {
+            transform: translateX(8px);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+
+        /* Wedding Moments Section */
+        .wedding-moments {
+            background-color: var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 3.8rem;
+            color: var(--light);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 2px;
+            background: var(--gold);
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--text);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+        }
+
+        .moment-card {
+            background: rgba(42, 42, 42, 0.7);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.6s ease;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 40px;
+            opacity: 0;
+            transform: translateY(50px);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .moment-card.animate {
+            animation: cardReveal 0.8s forwards;
+        }
+
+        .moment-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .moment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+        }
+
+        .moment-card:hover::before {
+            opacity: 1;
+        }
+
+        .moment-img {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .moment-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .moment-card:hover .moment-img img {
+            transform: scale(1.1);
+        }
+
+        .moment-number {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 1rem;
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            opacity: 0.7;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        .moment-content {
+            padding: 0 20px;
+        }
+
+        .moment-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            font-weight: 400;
+            position: relative;
+            display: inline-block;
+        }
+
+        .moment-content h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+            bottom: -8px;
+            left: 0;
+        }
+
+        .moment-content p {
+            color: var(--text);
+            margin-bottom: 25px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .moment-features {
+            list-style: none;
+            margin-top: 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .moment-features.expanded {
+            max-height: 500px;
+        }
+
+        .moment-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-weight: 300;
+        }
+
+        .moment-features i {
+            color: var(--gold);
+            margin-right: 12px;
+            font-size: 12px;
+        }
+
+        .read-more-btn {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .read-more-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .read-more-btn i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .read-more-btn.expanded i {
+            transform: rotate(180deg);
+        }
+
+        /* Enhanced Card Designs */
+        .moment-card:nth-child(1) {
+            border-top: 4px solid var(--gold);
+        }
+
+        .moment-card:nth-child(2) {
+            border-top: 4px solid var(--red-accent);
+        }
+
+        .moment-card:nth-child(3) {
+            border-top: 4px solid #8b4513;
+        }
+
+        .moment-card:nth-child(4) {
+            border-top: 4px solid #ffd700;
+        }
+
+        .moment-card:nth-child(5) {
+            border-top: 4px solid #dc2626;
+        }
+
+        .moment-card:nth-child(6) {
+            border-top: 4px solid #9333ea;
+        }
+
+        .moment-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--red-accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .moment-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .moment-icon {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--gold);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        @keyframes cardReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Slider */
+        .moments-slider {
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .swiper {
+            width: 100%;
+            height: 100%;
+            padding: 20px 0 50px;
+        }
+
+        .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .swiper-pagination-bullet {
+            background: var(--text);
+            opacity: 0.5;
+            width: 12px;
+            height: 12px;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--gold);
+            opacity: 1;
+        }
+
+        /* Traditional Elements Section */
+        .traditional-elements {
+            background-color: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .element-item {
+            text-align: center;
+            padding: 40px 30px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            background: rgba(42, 42, 42, 0.5);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .element-item.animate {
+            animation: slideInUp 0.8s forwards;
+        }
+
+        .element-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.2);
+        }
+
+        .element-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 25px;
+            transition: transform 0.5s ease;
+        }
+
+        .element-item:hover .element-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .element-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            font-weight: 400;
+        }
+
+        .element-item p {
+            color: var(--text);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* Our Work Section */
+        .our-work {
+            background-color: var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .work-item {
+            position: relative;
+            overflow: hidden;
+            height: 500px;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s ease;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .work-item.animate {
+            animation: portfolioReveal 0.8s forwards;
+        }
+
+        .work-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .work-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .work-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .work-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(26, 26, 26, 0.9));
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .work-item:hover .work-overlay {
+            opacity: 1;
+        }
+
+        .work-info h3 {
+            font-size: 1.8rem;
+            color: var(--light);
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .work-info p {
+            color: #ddd;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes portfolioReveal {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            position: relative;
+            background-color: var(--primary);
+            overflow: hidden;
+        }
+
+        .testimonial-slider {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-slide {
+            background: transparent;
+            padding: 60px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            opacity: 0;
+            transform: translateY(50px);
+            position: relative;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            background: rgba(42, 42, 42, 0.5);
+        }
+
+        .testimonial-slide.animate {
+            animation: testimonialReveal 1s forwards;
+        }
+
+        .testimonial-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--red-accent);
+            border-radius: 15px 0 0 15px;
+        }
+
+        .testimonial-text {
+            font-size: 1.4rem;
+            line-height: 1.9;
+            margin-bottom: 40px;
+            color: var(--text);
+            position: relative;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 6rem;
+            color: var(--gold);
+            position: absolute;
+            top: -40px;
+            left: -30px;
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .author-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 25px;
+            border: 2px solid var(--gold);
+        }
+
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            color: var(--light);
+            margin-bottom: 5px;
+            text-align: left;
+            font-weight: 400;
+            font-size: 1.3rem;
+        }
+
+        .author-info p {
+            color: #aaa;
+            text-align: left;
+            font-weight: 300;
+        }
+
+        @keyframes testimonialReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Video Section */
+        .video-section {
+            position: relative;
+            height: 70vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .video-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 26, 0.7);
+            z-index: 1;
+        }
+
+        .video-bg video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-content {
+            text-align: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .video-content h2 {
+            font-size: 3.5rem;
+            color: var(--light);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .play-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            color: var(--gold);
+            font-size: 24px;
+            border: 2px solid var(--gold);
+            cursor: pointer;
+            transition: all 0.5s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .play-button:hover {
+            background: rgba(212, 175, 55, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* Inquiry Section */
+        .inquiry {
+            background-color: var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .inquiry-message {
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 3px solid var(--gold);
+            padding: 40px;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(20px);
+            border-radius: 0 15px 15px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .inquiry-message.animate {
+            animation: slideInUp 0.8s forwards;
+        }
+
+        .inquiry-message h3 {
+            font-size: 2.2rem;
+            color: var(--light);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .inquiry-message p {
+            color: var(--text);
+            margin-bottom: 15px;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .inquiry-message .closing {
+            margin-top: 25px;
+            font-style: italic;
+        }
+
+        .inquiry-form {
+            background: rgba(42, 42, 42, 0.5);
+            padding: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--light);
+            font-weight: 400;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group.checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .form-group.checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .form-group.checkbox-group label {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.4s ease;
+            font-weight: 300;
+            backdrop-filter: blur(5px);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.02);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .submit-btn {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            display: inline-flex;
+            align-items: center;
+            letter-spacing: 2px;
+            font-family: 'Montserrat', sans-serif;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .submit-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            letter-spacing: 3px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .submit-btn i {
+            margin-left: 12px;
+            transition: transform 0.5s ease;
+        }
+
+        .submit-btn:hover i {
+            transform: translateX(8px);
+        }
+
+        /* Event Selection Styles */
+        .event-selection {
+            margin-bottom: 30px;
+        }
+
+        .event-checkboxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .event-checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .event-checkbox input {
+            margin-right: 10px;
+        }
+
+        .event-details {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .event-details.active {
+            display: block;
+        }
+
+        .event-details h4 {
+            margin-bottom: 15px;
+            color: var(--light);
+            font-weight: 400;
+        }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #080808;
+            padding: 100px 0 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.5rem;
+            color: var(--light);
+            margin-bottom: 35px;
+            position: relative;
+            font-weight: 400;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 1px;
+            background: var(--gold);
+            bottom: -12px;
+            left: 0;
+        }
+
+        .footer-col p {
+            color: #aaa;
+            margin-bottom: 30px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-5px);
+            color: var(--primary);
+            border-color: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 18px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-weight: 300;
+        }
+
+        .footer-links a i {
+            margin-right: 12px;
+            color: var(--gold);
+            font-size: 12px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #777;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Ornamental Elements */
+        .ornamental-border {
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            bottom: 0;
+            left: 0;
+        }
+
+        /* Red Accent Elements */
+        .red-accent {
+            color: var(--red-accent);
+        }
+
+        .section-title .red-accent {
+            color: var(--red-accent);
+        }
+
+        .moment-card:nth-child(2n) .moment-number {
+            color: var(--red-accent);
+        }
+
+        .element-item:nth-child(2n) .element-icon {
+            color: var(--red-accent);
+        }
+
+        /* Luxury Enhancements */
+        .luxury-border {
+            position: relative;
+        }
+
+        .luxury-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--red-accent), var(--gold), transparent);
+        }
+
+        .luxury-accent {
+            color: var(--luxury-gold);
+        }
+
+        .deep-shadow {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .textured-bg {
+            background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+             /* Portfolio Gallery Styles */
+        .portfolio-gallery {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 80px 20px 40px;
+        }
+        
+        .portfolio-gallery.active {
+            display: block;
+        }
+        
+        .portfolio-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 2001;
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-close:hover {
+            transform: scale(1.2);
+        }
+        
+        .portfolio-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .portfolio-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 40px;
+        }
+        
+        .portfolio-header h2 {
+            font-size: 3.5rem;
+            color: var(--light);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+        
+        .portfolio-header p {
+            font-size: 1.2rem;
+            color: var(--text);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 400px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(26, 26, 26, 0.9));
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-info h4 {
+            font-size: 1.5rem;
+            color: var(--light);
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+        
+        .portfolio-info p {
+            color: #ddd;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        .portfolio-details {
+            background: rgba(42, 42, 42, 0.7);
+            border-radius: 20px;
+            padding: 50px;
+            margin-top: 60px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .portfolio-details h3 {
+            font-size: 2.2rem;
+            color: var(--light);
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 400;
+            position: relative;
+        }
+        
+        .portfolio-details h3::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: var(--gold);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .detail-item {
+            text-align: center;
+            padding: 30px 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            transition: all 0.5s ease;
+        }
+        
+        .detail-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        .detail-item h4 {
+            font-size: 1.3rem;
+            color: var(--light);
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+        
+        .detail-item p {
+            color: var(--text);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+        
+        .detail-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        /* Lightbox for individual images */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+        }
+        
+        .lightbox-prev, .lightbox-next {
+            background: rgba(212, 175, 55, 0.2);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .lightbox-prev:hover, .lightbox-next:hover {
+            background: rgba(212, 175, 55, 0.4);
+            transform: scale(1.1);
+        }
+        
+        /* Responsive adjustments for portfolio pages */
+        @media (max-width: 768px) {
+            .portfolio-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-details {
+                padding: 30px 20px;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .lightbox-nav {
+                padding: 0 10px;
+            }
+            
+            .lightbox-prev, .lightbox-next {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .logo-main-large {
+                font-size: 4.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .logo-main-large {
+                font-size: 3.8rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .glass-container {
+                padding: 40px 20px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .moments-grid {
+                display: none;
+            }
+            
+            .moments-slider {
+                display: block;
+            }
+            
+            .logo-main-large {
+                font-size: 3rem;
+            }
+            
+            .logo-sub-large {
+                font-size: 1.4rem;
+            }
+            
+            .logo-tagline {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .work-grid,
+            .elements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-slide {
+                padding: 40px 30px;
+            }
+            
+            .inquiry-form {
+                padding: 30px 20px;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo-main-large {
+                font-size: 2.5rem;
+            }
+            
+            .logo-sub-large {
+                font-size: 1.2rem;
+                letter-spacing: 3px;
+            }
+            
+            .logo-tagline {
+                font-size: 1.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-button {
+                padding: 15px 40px;
+                font-size: 14px;
+            }
+            
+            .glass-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <img src="/Assets/logo.png" alt="" height="80px">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#wedding-moments">Wedding Moments</a></li>
+                    <li><a href="#traditional-elements">Traditional Elements</a></li>
+                    <li><a href="#our-work">Our Work</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#inquiry">Inquiry</a></li>
+                </ul>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <div class="ornamental-border"></div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#wedding-moments">Wedding Moments</a></li>
+            <li><a href="#traditional-elements">Traditional Elements</a></li>
+            <li><a href="#our-work">Our Work</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#inquiry">Inquiry</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section with Video Background -->
+    <section class="hero" id="home">
+        <video class="hero-video" autoplay muted loop>
+            <source src="./Assets/background.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="glass-container">
+                    <div class="logo-container">
+                        <div class="logo-main-large">Mr & Mrs</div>
+                        <div class="logo-sub-large">MomentsCapture</div>
+                        <div class="logo-tagline">TWO WILL BECOME ONE</div>
+                    </div>
+                    <a href="#inquiry" class="cta-button">BEGIN YOUR JOURNEY <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Moments Section -->
+    <section class="wedding-moments section-padding" id="wedding-moments">
+        <div class="container">
+            <div class="section-title">
+                <h2>Wedding <span class="red-accent">Moments</span></h2>
+                <p>Capturing the beautiful rituals and ceremonies of Indian weddings</p>
+            </div>
+            
+            <!-- Desktop Grid View -->
+            <div class="moments-grid">
+                <!-- Engagement -->
+                <div class="moment-card">
+                    <div class="moment-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <div class="moment-img">
+                        <img src="./Assets/engagement.jpg" alt="Engagement Ceremony">
+                        <div class="moment-number">01</div>
+                    </div>
+                    <div class="moment-content">
+                        <h3>Engagement Ceremony</h3>
+                        <p>The formal announcement of the union, where rings are exchanged and families come together in celebration.</p>
+                        <ul class="moment-features">
+                            <li><i class="fas fa-check"></i> Ring exchange ceremony</li>
+                            <li><i class="fas fa-check"></i> Family introductions and blessings</li>
+                            <li><i class="fas fa-check"></i> Traditional gift exchanges</li>
+                            <li><i class="fas fa-check"></i> Candid couple portraits</li>
+                        </ul>
+                        <button class="read-more-btn">READ MORE <i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Pre-Wedding -->
+                <div class="moment-card">
+                    <div class="moment-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="moment-img">
+                        <img src="./Assets/prewedding2.jpg" alt="Pre-Wedding Shoot">
+                        <div class="moment-number">02</div>
+                    </div>
+                    <div class="moment-content">
+                        <h3>Pre-Wedding Shoot</h3>
+                        <p>Romantic pre-wedding sessions that capture the love and connection between the couple before their big day.</p>
+                        <ul class="moment-features">
+                            <li><i class="fas fa-check"></i> Multiple location options</li>
+                            <li><i class="fas fa-check"></i> Natural and posed portraits</li>
+                            <li><i class="fas fa-check"></i> Storytelling through images</li>
+                            <li><i class="fas fa-check"></i> Customized themes and concepts</li>
+                        </ul>
+                        <button class="read-more-btn">READ MORE <i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Mehendi -->
+                <div class="moment-card">
+                    <div class="moment-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="moment-img">
+                        <img src="./Assets/mehendi.jpg" alt="Mehendi Ceremony">
+                        <div class="moment-number">03</div>
+                    </div>
+                    <div class="moment-content">
+                        <h3>Mehendi Ceremony</h3>
+                        <p>The intricate art of henna application, filled with music, dance, and celebration with friends and family.</p>
+                        <ul class="moment-features">
+                            <li><i class="fas fa-check"></i> Detailed henna art documentation</li>
+                            <li><i class="fas fa-check"></i> Traditional songs and dances</li>
+                            <li><i class="fas fa-check"></i> Bride's preparation moments</li>
+                            <li><i class="fas fa-check"></i> Family and friends interactions</li>
+                        </ul>
+                        <button class="read-more-btn">READ MORE <i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Haldi -->
+                <div class="moment-card">
+                    <div class="moment-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="moment-img">
+                        <img src="./Assets/haldi.jpg" alt="Haldi Ceremony">
+                        <div class="moment-number">04</div>
+                    </div>
+                    <div class="moment-content">
+                        <h3>Haldi Ceremony</h3>
+                        <p>The vibrant and joyous Haldi ceremony where turmeric paste is applied to the bride and groom for purification and blessings.</p>
+                        <ul class="moment-features">
+                            <li><i class="fas fa-check"></i> Traditional turmeric application</li>
+                            <li><i class="fas fa-check"></i> Family blessings and celebrations</li>
+                            <li><i class="fas fa-check"></i> Vibrant yellow-themed photography</li>
+                            <li><i class="fas fa-check"></i> Candid moments with loved ones</li>
+                        </ul>
+                        <button class="read-more-btn">READ MORE <i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Wedding -->
+                <div class="moment-card">
+                    <div class="moment-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="moment-img">
+                        <img src="./Assets/wedding.avif" alt="Wedding Ceremony">
+                        <div class="moment-number">05</div>
+                    </div>
+                    <div class="moment-content">
+                        <h3>Wedding Ceremony</h3>
+                        <p>The sacred rituals and emotional moments of the wedding day, capturing the essence of the union.</p>
+                        <ul class="moment-features">
+                            <li><i class="fas fa-check"></i> Complete ritual coverage</li>
+                            <li><i class="fas fa-check"></i> Sacred fire ceremony (Pheras)</li>
+                            <li><i class="fas fa-check"></i> Emotional family moments</li>
+                            <li><i class="fas fa-check"></i> Traditional wedding attire details</li>
+                        </ul>
+                        <button class="read-more-btn">READ MORE <i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Reception -->
+                <div class="moment-card">
+                    <div class="moment-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <div class="moment-img">
+                        <img src="./Assets/reception2.jpg" alt="Reception">
+                        <div class="moment-number">06</div>
+                    </div>
+                    <div class="moment-content">
+                        <h3>Reception</h3>
+                        <p>The grand celebration with family and friends, featuring entertainment, dining, and joyous moments.</p>
+                        <ul class="moment-features">
+                            <li><i class="fas fa-check"></i> Grand entrance coverage</li>
+                            <li><i class="fas fa-check"></i> Dance performances and celebrations</li>
+                            <li><i class="fas fa-check"></i> Cake cutting ceremony</li>
+                            <li><i class="fas fa-check"></i> Guest interactions and candid moments</li>
+                        </ul>
+                        <button class="read-more-btn">READ MORE <i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Slider View -->
+            <div class="moments-slider">
+                <div class="swiper">
+                    <div class="swiper-wrapper">
+                        <!-- Engagement -->
+                        <div class="swiper-slide">
+                            <div class="moment-card">
+                                <div class="moment-icon">
+                                    <i class="fas fa-ring"></i>
+                                </div>
+                                <div class="moment-img">
+                                    <img src="./Assets/engagement.jpg" alt="Engagement Ceremony">
+                                    <div class="moment-number">01</div>
+                                </div>
+                                <div class="moment-content">
+                                    <h3>Engagement Ceremony</h3>
+                                    <p>The formal announcement of the union, where rings are exchanged and families come together in celebration.</p>
+                                    <ul class="moment-features">
+                                        <li><i class="fas fa-check"></i> Ring exchange ceremony</li>
+                                        <li><i class="fas fa-check"></i> Family introductions and blessings</li>
+                                        <li><i class="fas fa-check"></i> Traditional gift exchanges</li>
+                                        <li><i class="fas fa-check"></i> Candid couple portraits</li>
+                                    </ul>
+                                    <button class="read-more-btn">READ MORE <i class="fas fa-chevron-down"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pre-Wedding -->
+                        <div class="swiper-slide">
+                            <div class="moment-card">
+                                <div class="moment-icon">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <div class="moment-img">
+                                    <img src="./Assets/prewedding2.jpg" alt="Pre-Wedding Shoot">
+                                    <div class="moment-number">02</div>
+                                </div>
+                                <div class="moment-content">
+                                    <h3>Pre-Wedding Shoot</h3>
+                                    <p>Romantic pre-wedding sessions that capture the love and connection between the couple before their big day.</p>
+                                    <ul class="moment-features">
+                                        <li><i class="fas fa-check"></i> Multiple location options</li>
+                                        <li><i class="fas fa-check"></i> Natural and posed portraits</li>
+                                        <li><i class="fas fa-check"></i> Storytelling through images</li>
+                                        <li><i class="fas fa-check"></i> Customized themes and concepts</li>
+                                    </ul>
+                                    <button class="read-more-btn">READ MORE <i class="fas fa-chevron-down"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mehendi -->
+                        <div class="swiper-slide">
+                            <div class="moment-card">
+                                <div class="moment-icon">
+                                    <i class="fas fa-paint-brush"></i>
+                                </div>
+                                <div class="moment-img">
+                                    <img src="./Assets/mehendi.jpg" alt="Mehendi Ceremony">
+                                    <div class="moment-number">03</div>
+                                </div>
+                                <div class="moment-content">
+                                    <h3>Mehendi Ceremony</h3>
+                                    <p>The intricate art of henna application, filled with music, dance, and celebration with friends and family.</p>
+                                    <ul class="moment-features">
+                                        <li><i class="fas fa-check"></i> Detailed henna art documentation</li>
+                                        <li><i class="fas fa-check"></i> Traditional songs and dances</li>
+                                        <li><i class="fas fa-check"></i> Bride's preparation moments</li>
+                                        <li><i class="fas fa-check"></i> Family and friends interactions</li>
+                                    </ul>
+                                    <button class="read-more-btn">READ MORE <i class="fas fa-chevron-down"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Haldi -->
+                        <div class="swiper-slide">
+                            <div class="moment-card">
+                                <div class="moment-icon">
+                                    <i class="fas fa-spa"></i>
+                                </div>
+                                <div class="moment-img">
+                                    <img src="./Assets/haldi.jpg" alt="Haldi Ceremony">
+                                    <div class="moment-number">04</div>
+                                </div>
+                                <div class="moment-content">
+                                    <h3>Haldi Ceremony</h3>
+                                    <p>The vibrant and joyous Haldi ceremony where turmeric paste is applied to the bride and groom for purification and blessings.</p>
+                                    <ul class="moment-features">
+                                        <li><i class="fas fa-check"></i> Traditional turmeric application</li>
+                                        <li><i class="fas fa-check"></i> Family blessings and celebrations</li>
+                                        <li><i class="fas fa-check"></i> Vibrant yellow-themed photography</li>
+                                        <li><i class="fas fa-check"></i> Candid moments with loved ones</li>
+                                    </ul>
+                                    <button class="read-more-btn">READ MORE <i class="fas fa-chevron-down"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Wedding -->
+                        <div class="swiper-slide">
+                            <div class="moment-card">
+                                <div class="moment-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="moment-img">
+                                    <img src="./Assets/wedding.avif" alt="Wedding Ceremony">
+                                    <div class="moment-number">05</div>
+                                </div>
+                                <div class="moment-content">
+                                    <h3>Wedding Ceremony</h3>
+                                    <p>The sacred rituals and emotional moments of the wedding day, capturing the essence of the union.</p>
+                                    <ul class="moment-features">
+                                        <li><i class="fas fa-check"></i> Complete ritual coverage</li>
+                                        <li><i class="fas fa-check"></i> Sacred fire ceremony (Pheras)</li>
+                                        <li><i class="fas fa-check"></i> Emotional family moments</li>
+                                        <li><i class="fas fa-check"></i> Traditional wedding attire details</li>
+                                    </ul>
+                                    <button class="read-more-btn">READ MORE <i class="fas fa-chevron-down"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Reception -->
+                        <div class="swiper-slide">
+                            <div class="moment-card">
+                                <div class="moment-icon">
+                                    <i class="fas fa-glass-cheers"></i>
+                                </div>
+                                <div class="moment-img">
+<img src="./Assets/reception2.jpg" alt="Reception">
+                                    <div class="moment-number">06</div>
+                                </div>
+                                <div class="moment-content">
+                                    <h3>Reception</h3>
+                                    <p>The grand celebration with family and friends, featuring entertainment, dining, and joyous moments.</p>
+                                    <ul class="moment-features">
+                                        <li><i class="fas fa-check"></i> Grand entrance coverage</li>
+                                        <li><i class="fas fa-check"></i> Dance performances and celebrations</li>
+                                        <li><i class="fas fa-check"></i> Cake cutting ceremony</li>
+                                        <li><i class="fas fa-check"></i> Guest interactions and candid moments</li>
+                                    </ul>
+                                    <button class="read-more-btn">READ MORE <i class="fas fa-chevron-down"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traditional Elements Section -->
+    <section class="traditional-elements section-padding" id="traditional-elements">
+        <div class="container">
+            <div class="section-title">
+                <h2>Traditional <span class="red-accent">Elements</span></h2>
+                <p>Capturing the essence of Indian wedding traditions</p>
+            </div>
+            <div class="elements-grid">
+                <div class="element-item">
+                    <div class="element-icon">
+                        <i class="fas fa-horse-head"></i>
+                    </div>
+                    <h3>Baraat Procession</h3>
+                    <p>The groom's grand arrival on a decorated horse, accompanied by family and friends with music and dancing.</p>
+                </div>
+                <div class="element-item">
+                    <div class="element-icon">
+                        <i class="fas fa-drum"></i>
+                    </div>
+                    <h3>Band Baaja</h3>
+                    <p>Traditional Indian wedding band playing lively music that sets the celebratory mood for the ceremonies.</p>
+                </div>
+                <div class="element-item">
+                    <div class="element-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Sacred Fire</h3>
+                    <p>The holy fire around which the couple takes their seven vows, witnessed by family and friends.</p>
+                </div>
+                <div class="element-item">
+                    <div class="element-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3>Kanyadaan</h3>
+                    <p>The emotional moment when the bride's family gives her away to the groom, symbolizing trust and new beginnings.</p>
+                </div>
+                <div class="element-item">
+                    <div class="element-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3>Mangalsutra</h3>
+                    <p>The sacred necklace tied by the groom around the bride's neck, symbolizing their eternal bond.</p>
+                </div>
+                <div class="element-item">
+                    <div class="element-icon">
+                        <i class="fas fa-om"></i>
+                    </div>
+                    <h3>Vedic Rituals</h3>
+                    <p>Ancient Vedic ceremonies and chants that sanctify the marriage and seek blessings from the divine.</p>
+                </div>
+                <div class="element-item">
+                    <div class="element-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Wedding Feast</h3>
+                    <p>The lavish traditional meal served to guests, featuring authentic regional delicacies and sweets.</p>
+                </div>
+                <div class="element-item">
+                    <div class="element-icon">
+                        <i class="fas fa-gifts"></i>
+                    </div>
+                    <h3>Vidaai Ceremony</h3>
+                    <p>The emotional farewell as the bride leaves her parental home, showered with blessings and rice.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Work Section -->
+    <section class="our-work section-padding" id="our-work">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our <span class="red-accent">Work</span></h2>
+                <p>A glimpse into the beautiful weddings we've captured</p>
+            </div>
+            <div class="work-grid">
+                <div class="work-item" data-wedding="radha">
+                    <img src="./Assets/mehendi2.png" alt="Traditional Indian Wedding">
+                    <div class="work-overlay">
+                        <div class="work-info">
+                            <h3>Radha's Wedding</h3>
+                            <p>Mathura, U.P</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="work-item" data-wedding="sita">
+                    <img src="./Assets/work1.jpg" alt="Engagement Ceremony">
+                    <div class="work-overlay">
+                        <div class="work-info">
+                            <h3>Sita's Wedding</h3>
+                            <p>Jaipur, Rajasthan</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="work-item" data-wedding="parvati">
+                    <img src="./Assets/work2.png" alt="Reception Party">
+                    <div class="work-overlay">
+                        <div class="work-info">
+                            <h3>Parvati's Wedding</h3>
+                            <p>Mumbai, Maharashtra</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="video-bg">
+            <video autoplay muted loop>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-couple-having-a-wedding-ceremony-41349-large.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="container">
+            <div class="video-content">
+                <h2>Capturing Love Stories</h2>
+                <div class="play-button">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials section-padding" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client <span class="red-accent">Testimonials</span></h2>
+                <p>Words from our cherished clients</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-slide">
+                    <div class="testimonial-text">
+                        Mr & Mrs captured our wedding with such artistry and sensitivity. Every image feels like a painting, yet completely authentic to the emotions of the day. They have an incredible ability to be everywhere yet never intrusive.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client">
+                        </div>
+                        <div class="author-info">
+                            <h4>Priya & Rajiv Singh</h4>
+                            <p>Udaipur Palace Wedding</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inquiry Section -->
+    <section class="inquiry section-padding" id="inquiry">
+        <div class="container">
+            <div class="section-title">
+                <h2>Wedding Photography <span class="red-accent">Inquiry</span></h2>
+                <p>Let us capture your special moments with artistry and elegance</p>
+            </div>
+            
+            <div class="inquiry-message">
+                <h3>Thank you so much for reaching out, and big congratulations on your upcoming wedding! 🎉💍</h3>
+                <p>We're truly excited that you're considering Mr & Mrs Moments Capture to document your special celebrations. ✨</p>
+                <p>To help us understand your plans better and prepare a personalized quotation for you, could you please share the details below:</p>
+                <p class="closing">Once we have these details, we'll share a customized package tailored just for you.<br>
+                We can't wait to be part of your love story and capture timeless memories! ❤📸</p>
+            </div>
+            
+            <div class="inquiry-form">
+                <form id="wedding-inquiry-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="couple-names">👩‍❤️‍👨 Full Names of the Couple:</label>
+                            <input type="text" id="couple-names" placeholder="Enter full names" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">📧 Email Address:</label>
+                            <input type="email" id="email" placeholder="Enter email address" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">📱 Contact Number:</label>
+                            <input type="tel" id="phone" placeholder="Enter contact number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coverage">👫 Coverage Needed:</label>
+                            <select id="coverage" required>
+                                <option value="">Select coverage</option>
+                                <option value="both">Both Sides</option>
+                                <option value="single">Single Side Only</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="wedding-date">📅 Wedding Date:</label>
+                            <input type="date" id="wedding-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="venue">📍 Wedding Venue/Location:</label>
+                            <input type="text" id="venue" placeholder="Enter venue/location" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>Select the ceremonies you'd like us to cover:</label>
+                        <div class="event-checkboxes">
+                            <div class="event-checkbox">
+                                <input type="checkbox" id="haldi-checkbox" name="events" value="haldi">
+                                <label for="haldi-checkbox">Haldi Ceremony</label>
+                            </div>
+                            <div class="event-checkbox">
+                                <input type="checkbox" id="mehndi-checkbox" name="events" value="mehndi">
+                                <label for="mehndi-checkbox">Mehndi Ceremony</label>
+                            </div>
+                            <div class="event-checkbox">
+                                <input type="checkbox" id="baraat-checkbox" name="events" value="baraat">
+                                <label for="baraat-checkbox">Baraat Procession</label>
+                            </div>
+                            <div class="event-checkbox">
+                                <input type="checkbox" id="prewedding-checkbox" name="events" value="prewedding">
+                                <label for="prewedding-checkbox">Pre-Wedding Shoot</label>
+                            </div>
+                            <div class="event-checkbox">
+                                <input type="checkbox" id="reception-checkbox" name="events" value="reception">
+                                <label for="reception-checkbox">Reception</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Haldi Details -->
+                    <div class="event-details" id="haldi-details">
+                        <h4>Haldi Ceremony Details</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="haldi-date">Date:</label>
+                                <input type="date" id="haldi-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="haldi-time">Time:</label>
+                                <input type="time" id="haldi-time">
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="haldi-location">Location:</label>
+                            <input type="text" id="haldi-location" placeholder="Enter Haldi ceremony location">
+                        </div>
+                    </div>
+                    
+                    <!-- Mehndi Details -->
+                    <div class="event-details" id="mehndi-details">
+                        <h4>Mehndi Ceremony Details</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mehndi-date">Date:</label>
+                                <input type="date" id="mehndi-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="mehndi-time">Time:</label>
+                                <input type="time" id="mehndi-time">
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="mehndi-location">Location:</label>
+                            <input type="text" id="mehndi-location" placeholder="Enter Mehndi ceremony location">
+                        </div>
+                    </div>
+                    
+                    <!-- Baraat Details -->
+                    <div class="event-details" id="baraat-details">
+                        <h4>Baraat Procession Details</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="baraat-date">Date:</label>
+                                <input type="date" id="baraat-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="baraat-time">Time:</label>
+                                <input type="time" id="baraat-time">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="baraat-start">Starting Location:</label>
+                                <input type="text" id="baraat-start" placeholder="Starting location">
+                            </div>
+                            <div class="form-group">
+                                <label for="baraat-end">Ending Location:</label>
+                                <input type="text" id="baraat-end" placeholder="Ending location">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pre-Wedding Details -->
+                    <div class="event-details" id="prewedding-details">
+                        <h4>Pre-Wedding Shoot Details</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prewedding-date">Date:</label>
+                                <input type="date" id="prewedding-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="prewedding-time">Time:</label>
+                                <input type="time" id="prewedding-time">
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="prewedding-location">Location:</label>
+                            <input type="text" id="prewedding-location" placeholder="Enter pre-wedding shoot location">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="prewedding-duration">Duration:</label>
+                            <select id="prewedding-duration">
+                                <option value="">Select duration</option>
+                                <option value="2">2 hours</option>
+                                <option value="3">3 hours</option>
+                                <option value="4">4 hours</option>
+                                <option value="full">Full day</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Reception Details -->
+                    <div class="event-details" id="reception-details">
+                        <h4>Reception Details</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reception-date">Date:</label>
+                                <input type="date" id="reception-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="reception-time">Time:</label>
+                                <input type="time" id="reception-time">
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="reception-location">Location:</label>
+                            <input type="text" id="reception-location" placeholder="Enter reception location">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="albums">📖 Albums & Videos:</label>
+                            <select id="albums">
+                                <option value="">Select option</option>
+                                <option value="combined">Combined</option>
+                                <option value="separate">Separate</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="budget">💰 Approx. Budget Range:</label>
+                            <input type="text" id="budget" placeholder="Approximate budget">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="guests">👪 Estimated Guest Gathering (per function):</label>
+                        <input type="text" id="guests" placeholder="Estimated number of guests">
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="message">Additional Details:</label>
+                        <textarea id="message" placeholder="Any additional information you'd like to share..." rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group checkbox-group full-width">
+                        <input type="checkbox" id="consent" required>
+                        <label for="consent">I consent to Mr & Mrs Moments Capture contacting me regarding my wedding photography inquiry</label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">SUBMIT INQUIRY <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Mr & Mrs</h4>
+                    <p>Creating timeless visual narratives of India's most exquisite weddings with unparalleled artistry and sophistication.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-vimeo-v"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#wedding-moments"><i class="fas fa-chevron-right"></i> Wedding Moments</a></li>
+                        <li><a href="#traditional-elements"><i class="fas fa-chevron-right"></i> Traditional Elements</a></li>
+                        <li><a href="#our-work"><i class="fas fa-chevron-right"></i> Our Work</a></li>
+                        <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Testimonials</a></li>
+                        <li><a href="#inquiry"><i class="fas fa-chevron-right"></i> Inquiry</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Engagement</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Pre-Wedding Shoots</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Mehendi Ceremony</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Haldi Ceremony</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Wedding Ceremony</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Reception</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+91-9040503367</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@mrmrsmoments.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <p>www.mrmrsmoments.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Mr & Mrs - MomentsCapture. All Rights Reserved. | Crafted with elegance</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919040503367?text=Hi%20Mr%20%26%20Mrs%20Moments%20Capture%2C%20I%20would%20like%20to%20inquire%20about%20your%20wedding%20photography%20services" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+        <!-- Portfolio Gallery Pages -->
+    
+    <!-- Radha's Wedding Portfolio -->
+    <div class="portfolio-gallery" id="radha-portfolio">
+        <button class="portfolio-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="portfolio-container">
+            <div class="portfolio-header">
+                <h2>Radha's Wedding</h2>
+                <p>A beautiful celebration of love in the holy city of Mathura</p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-image="./Assets/engagement.jpg">
+                    <img src="./Assets/engagement.jpg" alt="Engagement">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Engagement Ceremony</h4>
+                            <p>Traditional ring exchange</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/mehendi.jpg">
+                    <img src="./Assets/mehendi.jpg" alt="Mehendi">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Mehendi Ceremony</h4>
+                            <p>Intricate henna designs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/haldi.jpg">
+                    <img src="./Assets/haldi.jpg" alt="Haldi">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Haldi Ceremony</h4>
+                            <p>Vibrant turmeric celebration</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/wedding.avif">
+                    <img src="./Assets/wedding.avif" alt="Wedding">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Wedding Ceremony</h4>
+                            <p>Sacred rituals and vows</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/reception2.jpg">
+                    <img src="./Assets/reception2.jpg" alt="Reception">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Reception</h4>
+                            <p>Grand celebration</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/prewedding2.jpg">
+                    <img src="./Assets/prewedding2.jpg" alt="Pre-Wedding">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Pre-Wedding Shoot</h4>
+                            <p>Romantic moments</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="portfolio-details">
+                <h3>Wedding Details</h3>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h4>Date</h4>
+                        <p>15th November, 2023</p>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Venue</h4>
+                        <p>Krishna Palace, Mathura</p>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Guests</h4>
+                        <p>500+ attendees</p>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h4>Photography</h4>
+                        <p>Full wedding coverage</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sita's Wedding Portfolio -->
+    <div class="portfolio-gallery" id="sita-portfolio">
+        <button class="portfolio-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="portfolio-container">
+            <div class="portfolio-header">
+                <h2>Sita's Wedding</h2>
+                <p>A royal celebration in the pink city of Jaipur</p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-image="./Assets/work1.jpg">
+                    <img src="./Assets/work1.jpg" alt="Main Image">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Bridal Portraits</h4>
+                            <p>Elegant bridal moments</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/engagement.jpg">
+                    <img src="./Assets/engagement.jpg" alt="Engagement">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Engagement</h4>
+                            <p>Ring exchange ceremony</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/mehendi.jpg">
+                    <img src="./Assets/mehendi.jpg" alt="Mehendi">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Mehendi</h4>
+                            <p>Traditional henna art</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/haldi.jpg">
+                    <img src="./Assets/haldi.jpg" alt="Haldi">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Haldi</h4>
+                            <p>Vibrant celebrations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/wedding.avif">
+                    <img src="./Assets/wedding.avif" alt="Wedding">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Wedding</h4>
+                            <p>Sacred ceremonies</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/reception2.jpg">
+                    <img src="./Assets/reception2.jpg" alt="Reception">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Reception</h4>
+                            <p>Grand celebration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="portfolio-details">
+                <h3>Wedding Details</h3>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h4>Date</h4>
+                        <p>22nd December, 2023</p>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Venue</h4>
+                        <p>Rajwada Palace, Jaipur</p>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Guests</h4>
+                        <p>700+ attendees</p>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h4>Photography</h4>
+                        <p>Complete wedding story</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Parvati's Wedding Portfolio -->
+    <div class="portfolio-gallery" id="parvati-portfolio">
+        <button class="portfolio-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="portfolio-container">
+            <div class="portfolio-header">
+                <h2>Parvati's Wedding</h2>
+                <p>A grand celebration in the city of dreams, Mumbai</p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-image="./Assets/work2.png">
+                    <img src="./Assets/work2.png" alt="Main Image">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Bridal Portraits</h4>
+                            <p>Elegant bridal moments</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/engagement.jpg">
+                    <img src="./Assets/engagement.jpg" alt="Engagement">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Engagement</h4>
+                            <p>Ring exchange ceremony</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/mehendi.jpg">
+                    <img src="./Assets/mehendi.jpg" alt="Mehendi">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Mehendi</h4>
+                            <p>Traditional henna art</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/haldi.jpg">
+                    <img src="./Assets/haldi.jpg" alt="Haldi">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Haldi</h4>
+                            <p>Vibrant celebrations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/wedding.avif">
+                    <img src="./Assets/wedding.avif" alt="Wedding">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Wedding</h4>
+                            <p>Sacred ceremonies</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="./Assets/reception2.jpg">
+                    <img src="./Assets/reception2.jpg" alt="Reception">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Reception</h4>
+                            <p>Grand celebration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="portfolio-details">
+                <h3>Wedding Details</h3>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h4>Date</h4>
+                        <p>5th January, 2024</p>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Venue</h4>
+                        <p>Grand Hyatt, Mumbai</p>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Guests</h4>
+                        <p>1000+ attendees</p>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h4>Photography</h4>
+                        <p>Luxury wedding coverage</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Lightbox for individual images -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightbox-image">
+        </div>
+        <div class="lightbox-nav">
+            <button class="lightbox-prev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="lightbox-next">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+
+    <script>
+        // ===== HEADER & NAVIGATION =====
+
+// Header scroll effect
+window.addEventListener('scroll', function() {
+    const header = document.getElementById('header');
+    if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+
+// Mobile Menu Functionality
+const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+const mobileNav = document.getElementById('mobileNav');
+const mobileNavClose = document.querySelector('.mobile-nav-close');
+
+if (mobileMenuBtn && mobileNav) {
+    mobileMenuBtn.addEventListener('click', function() {
+        mobileNav.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+
+    mobileNavClose.addEventListener('click', function() {
+        mobileNav.classList.remove('active');
+        document.querySelectorAll('.portfolio-gallery').forEach(gallery => {
+            gallery.classList.remove('active');
+        });
+        document.body.style.overflow = 'auto';
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+        link.addEventListener('click', function() {
+            mobileNav.classList.remove('active');
+            document.querySelectorAll('.portfolio-gallery').forEach(gallery => {
+                gallery.classList.remove('active');
+            });
+            document.body.style.overflow = 'auto';
+        });
+    });
+}
+
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+            window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+            });
+            
+            // Close mobile menu if open
+            if (mobileNav && mobileNav.classList.contains('active')) {
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    });
+});
+
+// ===== ANIMATIONS & INTERACTIONS =====
+
+// Scroll animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            if (entry.target.classList.contains('moment-card')) {
+                entry.target.classList.add('animate');
+            } else if (entry.target.classList.contains('element-item')) {
+                entry.target.classList.add('animate');
+            } else if (entry.target.classList.contains('work-item')) {
+                entry.target.classList.add('animate');
+            } else if (entry.target.classList.contains('testimonial-slide')) {
+                entry.target.classList.add('animate');
+            } else if (entry.target.classList.contains('inquiry-message')) {
+                entry.target.classList.add('animate');
+            }
+        }
+    });
+}, observerOptions);
+
+// Observe elements for animation
+document.querySelectorAll('.moment-card, .element-item, .work-item, .testimonial-slide, .inquiry-message').forEach(el => {
+    observer.observe(el);
+});
+
+// Read More functionality for cards
+document.querySelectorAll('.read-more-btn').forEach(button => {
+    button.addEventListener('click', function() {
+        const features = this.previousElementSibling;
+        features.classList.toggle('expanded');
+        this.classList.toggle('expanded');
+        
+        if (this.classList.contains('expanded')) {
+            this.innerHTML = 'READ LESS <i class="fas fa-chevron-up"></i>';
+        } else {
+            this.innerHTML = 'READ MORE <i class="fas fa-chevron-down"></i>';
+        }
+    });
+});
+
+// Enhanced hover effects for cards
+document.querySelectorAll('.moment-card, .element-item, .work-item').forEach(card => {
+    card.addEventListener('mouseenter', function() {
+        this.style.transform = this.classList.contains('moment-card') ? 
+            'translateY(-15px) scale(1.02)' : 
+            'translateY(-10px) scale(1.03)';
+    });
+    
+    card.addEventListener('mouseleave', function() {
+        this.style.transform = this.classList.contains('moment-card') ? 
+            'translateY(0) scale(1)' : 
+            'translateY(0) scale(1)';
+    });
+});
+
+// ===== FORM HANDLING =====
+
+// Event selection functionality
+document.querySelectorAll('input[name="events"]').forEach(checkbox => {
+    checkbox.addEventListener('change', function() {
+        const eventId = this.value;
+        const detailsSection = document.getElementById(`${eventId}-details`);
+        
+        if (this.checked) {
+            detailsSection.classList.add('active');
+        } else {
+            detailsSection.classList.remove('active');
+        }
+    });
+});
+
+// Form validation enhancements
+document.querySelectorAll('.form-group input, .form-group select, .form-group textarea').forEach(input => {
+    input.addEventListener('blur', function() {
+        if (this.value.trim() !== '') {
+            this.classList.add('has-value');
+        } else {
+            this.classList.remove('has-value');
+        }
+    });
+});
+
+// Form submission handling - WhatsApp Integration
+const inquiryForm = document.getElementById('wedding-inquiry-form');
+if (inquiryForm) {
+    inquiryForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Add loading state
+        const submitBtn = this.querySelector('.submit-btn');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> SENDING...';
+        submitBtn.disabled = true;
+        
+        // Collect form data
+        const coupleNames = document.getElementById('couple-names').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const coverage = document.getElementById('coverage').value;
+        const weddingDate = document.getElementById('wedding-date').value;
+        const venue = document.getElementById('venue').value;
+        const albums = document.getElementById('albums').value;
+        const budget = document.getElementById('budget').value;
+        const guests = document.getElementById('guests').value;
+        const message = document.getElementById('message').value;
+        
+        // Collect selected events
+        const selectedEvents = [];
+        document.querySelectorAll('input[name="events"]:checked').forEach(checkbox => {
+            selectedEvents.push(checkbox.nextElementSibling.textContent);
+        });
+        
+        // Collect event details
+        const eventDetails = {};
+        if (document.getElementById('haldi-checkbox') && document.getElementById('haldi-checkbox').checked) {
+            eventDetails.haldi = {
+                date: document.getElementById('haldi-date').value,
+                time: document.getElementById('haldi-time').value,
+                location: document.getElementById('haldi-location').value
+            };
+        }
+        
+        if (document.getElementById('mehndi-checkbox') && document.getElementById('mehndi-checkbox').checked) {
+            eventDetails.mehndi = {
+                date: document.getElementById('mehndi-date').value,
+                time: document.getElementById('mehndi-time').value,
+                location: document.getElementById('mehndi-location').value
+            };
+        }
+        
+        if (document.getElementById('baraat-checkbox') && document.getElementById('baraat-checkbox').checked) {
+            eventDetails.baraat = {
+                date: document.getElementById('baraat-date').value,
+                time: document.getElementById('baraat-time').value,
+                start: document.getElementById('baraat-start').value,
+                end: document.getElementById('baraat-end').value
+            };
+        }
+        
+        if (document.getElementById('prewedding-checkbox') && document.getElementById('prewedding-checkbox').checked) {
+            eventDetails.prewedding = {
+                date: document.getElementById('prewedding-date').value,
+                time: document.getElementById('prewedding-time').value,
+                location: document.getElementById('prewedding-location').value,
+                duration: document.getElementById('prewedding-duration').value
+            };
+        }
+        
+        if (document.getElementById('reception-checkbox') && document.getElementById('reception-checkbox').checked) {
+            eventDetails.reception = {
+                date: document.getElementById('reception-date').value,
+                time: document.getElementById('reception-time').value,
+                location: document.getElementById('reception-location').value
+            };
+        }
+        
+        // Format the message for WhatsApp
+        let whatsappMessage = `Hello Mr & Mrs Moments Capture!%0A%0A`;
+        whatsappMessage += `I would like to inquire about your wedding photography services.%0A%0A`;
+        whatsappMessage += `*Couple Names:* ${coupleNames}%0A`;
+        whatsappMessage += `*Email:* ${email}%0A`;
+        whatsappMessage += `*Phone:* ${phone}%0A`;
+        whatsappMessage += `*Coverage Needed:* ${coverage}%0A`;
+        whatsappMessage += `*Wedding Date:* ${weddingDate}%0A`;
+        whatsappMessage += `*Venue:* ${venue}%0A`;
+        whatsappMessage += `*Selected Ceremonies:* ${selectedEvents.join(', ')}%0A`;
+        whatsappMessage += `*Albums & Videos:* ${albums}%0A`;
+        whatsappMessage += `*Budget Range:* ${budget}%0A`;
+        whatsappMessage += `*Estimated Guests:* ${guests}%0A`;
+        
+        // Add event details if available
+        if (Object.keys(eventDetails).length > 0) {
+            whatsappMessage += `%0A*Event Details:*%0A`;
+            
+            if (eventDetails.haldi) {
+                whatsappMessage += `%0A*Haldi Ceremony:*%0A`;
+                whatsappMessage += `Date: ${eventDetails.haldi.date}%0A`;
+                whatsappMessage += `Time: ${eventDetails.haldi.time}%0A`;
+                whatsappMessage += `Location: ${eventDetails.haldi.location}%0A`;
+            }
+            
+            if (eventDetails.mehndi) {
+                whatsappMessage += `%0A*Mehndi Ceremony:*%0A`;
+                whatsappMessage += `Date: ${eventDetails.mehndi.date}%0A`;
+                whatsappMessage += `Time: ${eventDetails.mehndi.time}%0A`;
+                whatsappMessage += `Location: ${eventDetails.mehndi.location}%0A`;
+            }
+            
+            if (eventDetails.baraat) {
+                whatsappMessage += `%0A*Baraat Procession:*%0A`;
+                whatsappMessage += `Date: ${eventDetails.baraat.date}%0A`;
+                whatsappMessage += `Time: ${eventDetails.baraat.time}%0A`;
+                whatsappMessage += `From: ${eventDetails.baraat.start}%0A`;
+                whatsappMessage += `To: ${eventDetails.baraat.end}%0A`;
+            }
+            
+            if (eventDetails.prewedding) {
+                whatsappMessage += `%0A*Pre-Wedding Shoot:*%0A`;
+                whatsappMessage += `Date: ${eventDetails.prewedding.date}%0A`;
+                whatsappMessage += `Time: ${eventDetails.prewedding.time}%0A`;
+                whatsappMessage += `Location: ${eventDetails.prewedding.location}%0A`;
+                whatsappMessage += `Duration: ${eventDetails.prewedding.duration} hours%0A`;
+            }
+            
+            if (eventDetails.reception) {
+                whatsappMessage += `%0A*Reception:*%0A`;
+                whatsappMessage += `Date: ${eventDetails.reception.date}%0A`;
+                whatsappMessage += `Time: ${eventDetails.reception.time}%0A`;
+                whatsappMessage += `Location: ${eventDetails.reception.location}%0A`;
+            }
+        }
+        
+        if (message) {
+            whatsappMessage += `%0A*Additional Details:* ${message}`;
+        }
+        
+        // Open WhatsApp with the formatted message
+        window.open(`https://wa.me/919040503367?text=${whatsappMessage}`, '_blank');
+        
+        // Reset form after delay
+        setTimeout(() => {
+            this.reset();
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            
+            // Reset all event details sections
+            document.querySelectorAll('.event-details').forEach(section => {
+                section.classList.remove('active');
+            });
+        }, 2000);
+    });
+}
+
+// ===== MEDIA CONTROLS =====
+
+// Video play button functionality
+const playButton = document.querySelector('.play-button');
+if (playButton) {
+    playButton.addEventListener('click', function() {
+        const video = document.querySelector('.video-bg video');
+        if (video) {
+            if (video.paused) {
+                video.play();
+                this.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                video.pause();
+                this.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        }
+    });
+}
+
+// Auto-play hero video
+document.addEventListener('DOMContentLoaded', function() {
+    const heroVideo = document.querySelector('.hero-video');
+    if (heroVideo) {
+        heroVideo.play().catch(error => {
+            console.log('Auto-play prevented:', error);
+        });
+    }
+});
+
+// ===== PORTFOLIO GALLERY FUNCTIONALITY =====
+
+// Portfolio Gallery Functionality
+document.querySelectorAll('.work-item').forEach(item => {
+    item.addEventListener('click', function() {
+        const weddingId = this.getAttribute('data-wedding');
+        const portfolio = document.getElementById(`${weddingId}-portfolio`);
+        if (portfolio) {
+            portfolio.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+    });
+});
+
+// Close portfolio galleries
+document.querySelectorAll('.portfolio-close').forEach(button => {
+    button.addEventListener('click', function() {
+        this.closest('.portfolio-gallery').classList.remove('active');
+        document.body.style.overflow = 'auto';
+    });
+});
+
+// Close portfolio when clicking outside content
+document.querySelectorAll('.portfolio-gallery').forEach(gallery => {
+    gallery.addEventListener('click', function(e) {
+        if (e.target === this) {
+            this.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+});
+
+// Lightbox functionality
+let currentImages = [];
+let currentIndex = 0;
+
+document.querySelectorAll('.portfolio-item').forEach(item => {
+    item.addEventListener('click', function() {
+        const portfolio = this.closest('.portfolio-gallery');
+        if (portfolio) {
+            const images = Array.from(portfolio.querySelectorAll('.portfolio-item'));
+            currentImages = images.map(img => img.getAttribute('data-image'));
+            currentIndex = images.indexOf(this);
+            
+            openLightbox(currentImages[currentIndex]);
+        }
+    });
+});
+
+function openLightbox(src) {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    
+    if (lightbox && lightboxImage) {
+        lightboxImage.src = src;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    if (lightbox) {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+}
+
+function navigateLightbox(direction) {
+    if (direction === 'next') {
+        currentIndex = (currentIndex + 1) % currentImages.length;
+    } else {
+        currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+    }
+    
+    const lightboxImage = document.getElementById('lightbox-image');
+    if (lightboxImage) {
+        lightboxImage.src = currentImages[currentIndex];
+    }
+}
+
+// Lightbox event listeners
+const lightboxClose = document.querySelector('.lightbox-close');
+const lightboxPrev = document.querySelector('.lightbox-prev');
+const lightboxNext = document.querySelector('.lightbox-next');
+
+if (lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+}
+if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', () => navigateLightbox('prev'));
+}
+if (lightboxNext) {
+    lightboxNext.addEventListener('click', () => navigateLightbox('next'));
+}
+
+// Close lightbox when clicking outside image
+const lightbox = document.getElementById('lightbox');
+if (lightbox) {
+    lightbox.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeLightbox();
+        }
+    });
+}
+
+// Keyboard navigation for lightbox
+document.addEventListener('keydown', function(e) {
+    const lightbox = document.getElementById('lightbox');
+    if (lightbox && lightbox.classList.contains('active')) {
+        if (e.key === 'Escape') {
+            closeLightbox();
+        } else if (e.key === 'ArrowRight') {
+            navigateLightbox('next');
+        } else if (e.key === 'ArrowLeft') {
+            navigateLightbox('prev');
+        }
+    }
+});
+
+// ===== SWIPER SLIDER =====
+
+// Initialize Swiper for mobile slider
+const initSwiper = () => {
+    const swiperElement = document.querySelector('.swiper');
+    if (!swiperElement) return;
+    
+    if (window.innerWidth <= 768) {
+        // Check if Swiper is already initialized
+        if (swiperElement.swiper) {
+            return;
+        }
+        
+        const swiper = new Swiper('.swiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                },
+            },
+        });
+    } else {
+        // Destroy Swiper if it exists and we're on desktop
+        if (swiperElement.swiper) {
+            swiperElement.swiper.destroy(true, true);
+        }
+    }
+};
+
+// Initialize Swiper on load and resize
+window.addEventListener('load', initSwiper);
+window.addEventListener('resize', initSwiper);
+
+// ===== PERFORMANCE OPTIMIZATIONS =====
+
+// Performance optimization: Debounce resize events
+let resizeTimeout;
+window.addEventListener('resize', function() {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(initSwiper, 250);
+});
+
+// Preload important images
+function preloadImages() {
+    const images = [
+        './Assets/engagement.jpg',
+        './Assets/prewedding2.jpg',
+        './Assets/mehendi.jpg',
+        './Assets/haldi.jpg',
+        './Assets/wedding.avif',
+        './Assets/reception2.jpg',
+        './Assets/mehendi2.png',
+        './Assets/work1.jpg',
+        './Assets/work2.png'
+    ];
+    
+    images.forEach(src => {
+        const img = new Image();
+        img.src = src;
+    });
+}
+
+// Call preload on load
+window.addEventListener('load', preloadImages);
+
+// Image lazy loading
+const imageObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.classList.remove('lazy');
+            imageObserver.unobserve(img);
+        }
+    });
+});
+
+// Observe lazy images
+document.querySelectorAll('img[data-src]').forEach(img => {
+    imageObserver.observe(img);
+});
+
+// Enhanced error handling for images
+document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', function() {
+        this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjMkEyQTJBIi8+CjxwYXRoIGQ9Ik0yMDAgMTIwQzE2Mi44MTkgMTIwIDEzMiAxNTAuODE5IDEzMiAxODhDMTMyIDIyNS4xODEgMTYyLjgxOSAyNTYgMjAwIDI1NkMyMzcuMTgxIDI1NiAyNjggMjI1LjE4MSAyNjggMTg4QzI2OCAxNTAuODE5IDIzNy4xODEgMTIwIDIwMCAxMjBaTTI0MCAyODBIMTYwVjM2MEgyNDBWMjgwWiIgZmlsbD0iI0Q0QUYzNyIvPgo8L3N2Zz4K';
+        this.alt = 'Image not available';
+    });
+});
+
+// ===== UX ENHANCEMENTS =====
+
+// Back to top button functionality
+const backToTop = document.createElement('button');
+backToTop.innerHTML = '<i class="fas fa-chevron-up"></i>';
+backToTop.className = 'back-to-top';
+backToTop.style.cssText = `
+    position: fixed;
+    bottom: 80px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    background: var(--gold);
+    color: var(--primary);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 99;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+`;
+
+document.body.appendChild(backToTop);
+
+backToTop.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 300) {
+        backToTop.style.opacity = '1';
+        backToTop.style.visibility = 'visible';
+    } else {
+        backToTop.style.opacity = '0';
+        backToTop.style.visibility = 'hidden';
+    }
+});
+
+// Parallax effect for hero section
+window.addEventListener('scroll', function() {
+    const scrolled = window.pageYOffset;
+    const hero = document.querySelector('.hero');
+    const heroContent = document.querySelector('.hero-content');
+    
+    if (hero && heroContent) {
+        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+    }
+});
+
+// ===== INITIALIZATION =====
+
+// Initialize all functionality when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Mr & Mrs Moments Capture - Website initialized');
+    
+    // Initialize any additional functionality here
+    initSwiper();
+});
+
+// Counter animation for statistics (if added later)
+function animateCounter(element, target, duration = 2000) {
+    let start = 0;
+    const increment = target / (duration / 16);
+    const timer = setInterval(() => {
+        start += increment;
+        if (start >= target) {
+            element.textContent = target + '+';
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(start) + '+';
+        }
+    }, 16);
+}
+
+// Intersection Observer for counters (if counters are added)
+const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const counters = entry.target.querySelectorAll('[data-count]');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                animateCounter(counter, target);
+            });
+            counterObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.5 });
+
+// Observe counter section if it exists
+const counterSection = document.querySelector('.counters-section');
+if (counterSection) {
+    counterObserver.observe(counterSection);
+}
+    </script>
+</body>
+</html>
